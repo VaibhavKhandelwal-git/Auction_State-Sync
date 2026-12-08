@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+/* class-based dark mode (toggled by useThemeStore on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Grabit's gold-accented light and dark themes. */
+
+:root {
+    --grabit-bg: #FFFFFF;
+    --grabit-surface: #FFFFFF;
+    --grabit-surface-2: #F7F7F5;
+    --grabit-ink: #171717;
+    --grabit-muted: #737373;
+    --grabit-line: #E5E5E2;
+    --grabit-accent: #D99024;
+    --grabit-accent-hover: #E6A843;
+    --grabit-accent-soft: #FFF3DD;
+    --grabit-accent-ink: #171717;
+    --grabit-positive: #D99024;
+    --grabit-negative: #A96D1E;
+}
+
+.dark {
+    --grabit-bg: #080808;
+    --grabit-surface: #171717;
+    --grabit-surface-2: #202020;
+    --grabit-ink: #FFFFFF;
+    --grabit-muted: #A3A3A3;
+    --grabit-line: #303030;
+    --grabit-accent: #D99024;
+    --grabit-accent-hover: #E6A843;
+    --grabit-accent-soft: #2A2112;
+    --grabit-accent-ink: #171717;
+    --grabit-positive: #D99024;
+    --grabit-negative: #A96D1E;
+}
+
+@theme inline {
+    --color-bg: var(--grabit-bg);
+    --color-surface: var(--grabit-surface);
+    --color-surface-2: var(--grabit-surface-2);
+    --color-ink: var(--grabit-ink);
+    --color-muted: var(--grabit-muted);
+    --color-line: var(--grabit-line);
+    --color-accent: var(--grabit-accent);
+    --color-accent-hover: var(--grabit-accent-hover);
+    --color-accent-soft: var(--grabit-accent-soft);
+    --color-accent-ink: var(--grabit-accent-ink);
+    --color-positive: var(--grabit-positive);
+    --color-negative: var(--grabit-negative);
+
+    --font-display: "Fraunces", "Georgia", serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+
+    --radius-card: 0.5rem;
+}
+
+@layer base {
+    html,
+    body,
+    #root {
+        min-height: 100vh;
+    }
+
+    body {
+        background-color: var(--grabit-bg);
+        color: var(--grabit-ink);
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    ::selection {
+        background-color: var(--grabit-accent);
+        color: var(--grabit-accent-ink);
+    }
+
+    button,
+    a,
+    input,
+    textarea,
+    select {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--grabit-accent);
+        outline-offset: 3px;
+    }
+}
+
+/* ─── Motion ──────────────────────────────────────────────────────────────────
+   Tasteful global animation set; fully disabled under reduced motion.
+────────────────────────────────────────────────────────────────────────────── */
+
+@keyframes grabit-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes grabit-pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+@keyframes grabit-shimmer {
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
+}
+
+@keyframes grabit-highlight {
+    0% { background-color: var(--grabit-accent-soft); }
+    100% { background-color: transparent; }
+}
+
+@keyframes grabit-hero-drift {
+    0%, 100% { transform: scale(1.015) translate3d(0, 0, 0); }
+    50% { transform: scale(1.035) translate3d(-0.25%, 0.2%, 0); }
+}
+
+@keyframes grabit-card-arrive {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+    animation: grabit-fade-up 0.45s cubic-bezier(0.21, 0.61, 0.35, 1) both;
+}
+
+.hero-image-drift {
+    animation: grabit-hero-drift 24s ease-in-out infinite;
+}
+
+.card-arrive {
+    animation: grabit-card-arrive 0.7s cubic-bezier(0.21, 0.61, 0.35, 1) both;
+}
+
+.hero-image-scrim {
+    background:
+        linear-gradient(90deg, rgba(8, 8, 8, 0.86) 0%, rgba(8, 8, 8, 0.72) 30%, rgba(8, 8, 8, 0.24) 58%, rgba(8, 8, 8, 0.02) 100%),
+        linear-gradient(0deg, rgba(8, 8, 8, 0.4), transparent 42%);
+}
+
+.dark .hero-primary-cta {
+    background-color: #8B164E;
+    color: #FFFFFF;
+}
+
+.dark .hero-primary-cta:hover {
+    background-color: #A62462;
+}
+
+.dark .hero-image-scrim {
+    background:
+        linear-gradient(90deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0.78) 30%, rgba(8, 8, 8, 0.34) 58%, rgba(8, 8, 8, 0.08) 100%),
+        linear-gradient(0deg, rgba(8, 8, 8, 0.5), transparent 42%);
+}
+
+.reveal-hidden {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.page-transition {
+    animation: grabit-fade-up 0.28s cubic-bezier(0.21, 0.61, 0.35, 1) both;
+}
+
+.animate-pulse-soft {
+    animation: grabit-pulse-soft 2s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+    background: linear-gradient(100deg, var(--grabit-surface-2) 25%, var(--grabit-surface) 45%, var(--grabit-surface-2) 65%);
+    background-size: 220% 100%;
+    animation: grabit-shimmer 1.6s ease-in-out infinite;
+}
+
+.bid-highlight {
+    animation: grabit-highlight 850ms ease-out;
+}
+
+.featured-border {
+    position: relative;
+    isolation: isolate;
+}
+
+.featured-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border: 1px solid transparent;
+    border-radius: inherit;
+    background: conic-gradient(from var(--border-angle, 0deg), transparent 68%, var(--grabit-accent) 82%, transparent 96%) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms ease;
+}
+
+.featured-border:hover::before {
+    opacity: 1;
+    animation: grabit-border-rotate 6s linear infinite;
+}
+
+@keyframes grabit-border-rotate {
+    to { --border-angle: 360deg; }
+}
+
+@property --border-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
